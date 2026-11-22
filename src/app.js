@@ -40,7 +40,7 @@ app.use(async (req, res, next) => {
 
 // Landing page
 app.get("/", (req, res) => {
-    res.sendFile(path.join(publicPath, "landing.html"));
+    res.sendFile(path.join(publicPath, "index.html"));
 });
 
 // Public frontend files
