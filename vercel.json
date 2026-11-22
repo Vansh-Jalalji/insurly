@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/index.js": { "includeFiles": "Private/**" }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api" }]
+}

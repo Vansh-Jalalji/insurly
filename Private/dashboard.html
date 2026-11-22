@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSURLY | Dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+i[class*="fa-"]{font-style:normal;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.svgi{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+:root{--p:#512da8;--p2:#5c6bc0;--pd:#2a1668;--ink:#1b1033;--muted:#6a6580;--tint:#f4f1ff;--line:#e6e1f4;--ok:#1e9e5a;--warn:#e08a00;--err:#d93025}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif}
+body{background:#f7f5fc;color:var(--ink);display:flex;min-height:100vh}
+:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
+button{cursor:pointer;border:0;font:inherit}
+aside{width:240px;background:linear-gradient(180deg,var(--p2),var(--p) 60%,var(--pd));color:#fff;padding:28px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo{font-weight:800;font-size:22px;letter-spacing:.5px;display:flex;gap:10px;align-items:center;padding:0 10px 30px}
+aside nav{display:flex;flex-direction:column;gap:6px;flex:1}
+aside a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;color:rgba(255,255,255,.8);font-size:14px;font-weight:600;text-decoration:none}
+aside a.on,aside a:hover{background:rgba(255,255,255,.16);color:#fff}
+aside a .soon{margin-left:auto;font-size:10px;background:rgba(255,255,255,.2);padding:2px 8px;border-radius:20px}
+.logout{background:rgba(255,255,255,.12);color:#fff;padding:12px;border-radius:10px;font-weight:600;font-size:14px;display:flex;gap:10px;justify-content:center}
+.logout:hover{background:rgba(255,255,255,.22)}
+main{flex:1;padding:34px 38px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.top h1{font-size:26px;font-weight:800;letter-spacing:-.02em}.top p{color:var(--muted);font-size:14px}
+.btn{background:var(--p);color:#fff;font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:12px 22px;border-radius:8px;display:inline-flex;gap:8px;align-items:center;transition:.2s;text-decoration:none}
+.btn:hover{background:#43218e}.btn.ghost{background:#fff;color:var(--p);border:1px solid var(--line)}.btn.ghost:hover{background:var(--tint)}
+.btn.sm{padding:9px 14px;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:22px}
+.stat{background:#fff;border-radius:18px;padding:18px;display:flex;gap:14px;align-items:center;border:1px solid var(--line)}
+.stat i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:18px;background:var(--tint);color:var(--p);flex:none}
+.stat.a i{background:#e3f6ec;color:var(--ok)}.stat.u i{background:#fff3dc;color:var(--warn)}.stat.e i{background:#fdecea;color:var(--err)}
+.stat b{font-size:22px;display:block;line-height:1.1}.stat span{font-size:12px;color:var(--muted);font-weight:600}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tools input,.tools select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14px;outline:none}
+.tools input{flex:2;min-width:220px}.tools input:focus,.tools select:focus{border-color:var(--p)}
+.grid{display:grid;grid-template-columns:1.9fr 1fr;gap:22px;align-items:start}
+.card{background:#fff;border-radius:18px;border:1px solid var(--line);padding:22px}
+.card h2{font-size:17px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:var(--tint);color:var(--muted);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.tabs button.on{background:var(--p);color:#fff}
+.pol{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.pol:first-of-type{border-top:0}
+.pol .ic{width:46px;height:46px;border-radius:12px;background:var(--tint);color:var(--p);display:grid;place-items:center;font-size:18px;flex:none}
+.pol .info{flex:1;min-width:0;cursor:pointer}.pol .info b{display:block;font-size:15px}.pol .info small{color:var(--muted);font-size:12.5px}
+.badge{font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:20px;white-space:nowrap}
+.badge.active{background:#e3f6ec;color:var(--ok)}.badge.upcoming{background:#fff3dc;color:var(--warn)}.badge.expired{background:#fdecea;color:var(--err)}
+.acts{display:flex;gap:6px}
+.acts button{width:34px;height:34px;border-radius:8px;background:var(--tint);color:var(--p)}
+.acts button.del{color:var(--err)}.acts button:hover{background:#e7e0fa}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;font-size:14px}
+.ren{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.ren:first-of-type{border-top:0}
+.ren .d{width:50px;height:50px;border-radius:12px;background:#fff3dc;color:var(--warn);text-align:center;font-weight:800;line-height:1.1;display:flex;flex-direction:column;justify-content:center;font-size:17px;flex:none}
+.ren .d small{font-size:10px;font-weight:600}
+.ren.exp .d{background:#fdecea;color:var(--err)}
+.modal{position:fixed;inset:0;background:rgba(27,16,51,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#fff;border-radius:22px;width:640px;max-width:100%;max-height:94vh;overflow:auto;padding:28px}
+.sheet h2{margin-bottom:6px;font-size:20px}
+.sheet .sub{color:var(--muted);font-size:13px;margin-bottom:6px}
+.sheet label{display:block;font-size:12.5px;font-weight:600;margin:12px 0 5px;color:var(--muted)}
+.sheet input,.sheet select{width:100%;background:#eee;border:0;border-radius:8px;padding:12px 14px;font-size:14px;outline:none}
+.sheet input:focus,.sheet select:focus{box-shadow:0 0 0 2px var(--p)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.gh{grid-column:1/-1;font-weight:700;color:var(--p);margin-top:18px;padding-bottom:4px;border-bottom:2px solid var(--line);font-size:14px}
+.sheet .row{display:flex;gap:10px;justify-content:flex-end;margin-top:22px;flex-wrap:wrap}
+dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px;margin-top:6px}
+dt{color:var(--muted);font-weight:600}dd{font-weight:600;word-break:break-word}
+.err{color:var(--err);font-size:13px;font-weight:600;margin-top:10px;min-height:18px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--pd);color:#fff;padding:12px 22px;border-radius:10px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.toast.show{opacity:1}
+@media (max-width:1180px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+@media (max-width:760px){
+  body{flex-direction:column}
+  aside{width:100%;height:auto;position:relative;flex-direction:row;align-items:center;padding:12px 16px;gap:10px}
+  .logo{padding:0}aside nav{flex-direction:row;flex:1;justify-content:center}aside a span,aside a .soon{display:none}
+  .logout span{display:none}.logout{padding:12px 14px}
+  main{padding:22px 16px}
+}
+@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}.g{grid-template-columns:1fr}dl{grid-template-columns:120px 1fr}.pol{flex-wrap:wrap}}
+</style>
+<script>
+(function(){
+var P={
+'shield-halved':'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+'table-cells-large':'<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>',
+'file-contract':'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+'file':'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',
+'folder-open':'<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
+'right-from-bracket':'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+'plus':'<path d="M5 12h14"/><path d="M12 5v14"/>',
+'layer-group':'<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+'circle-check':'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+'hourglass-half':'<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
+'circle-xmark':'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+'motorcycle':'<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>',
+'car':'<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+'heart-pulse':'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+'umbrella':'<path d="M22 12a10.06 10.06 1 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0"/><path d="M12 2v1"/>',
+'pen':'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+'trash':'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+'phone':'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+'indian-rupee-sign':'<path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/>'
+};
+var keys=Object.keys(P).sort(function(a,b){return b.length-a.length});
+function run(){document.querySelectorAll('i[class*="fa-"]').forEach(function(el){
+  var c=el.className,k=keys.find(function(n){return(' '+c+' ').indexOf(' fa-'+n+' ')>-1});
+  if(!k||el.dataset.k===k)return;el.dataset.k=k;
+  el.innerHTML='<svg class="svgi" viewBox="0 0 24 24" aria-hidden="true">'+P[k]+'</svg>'})}
+document.addEventListener('DOMContentLoaded',function(){run();
+  new MutationObserver(run).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})});
+})();
+</script>
+</head>
+<body>
+<aside>
+  <div class="logo"><i class="fa-solid fa-shield-halved"></i>INSURLY</div>
+  <nav>
+    <a href="dashboard.html" class="on"><i class="fa-solid fa-table-cells-large"></i><span>Dashboard</span></a>
+    <a href="#policies"><i class="fa-solid fa-file-contract"></i><span>Policies</span></a>
+    <a href="#" onclick="return false"><i class="fa-solid fa-folder-open"></i><span>Documents</span><span class="soon">Soon</span></a>
+  </nav>
+  <button class="logout" id="logout"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+</aside>
+
+<main>
+  <div class="top">
+    <div><h1>Hello, <span id="uname">there</span></h1><p>Your Insurance, Simplified. Here is where everything stands today.</p></div>
+    <button class="btn" id="addBtn"><i class="fa-solid fa-plus"></i>Add policy</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><i class="fa-solid fa-layer-group"></i><div><b id="sTotal">0</b><span>Total policies</span></div></div>
+    <div class="stat a"><i class="fa-solid fa-circle-check"></i><div><b id="sActive">0</b><span>Active policies</span></div></div>
+    <div class="stat u"><i class="fa-solid fa-hourglass-half"></i><div><b id="sUp">0</b><span>Due / renewing soon</span></div></div>
+    <div class="stat e"><i class="fa-solid fa-circle-xmark"></i><div><b id="sExp">0</b><span>Overdue / expired</span></div></div>
+    <div class="stat"><i class="fa-solid fa-indian-rupee-sign"></i><div><b id="sCollect">0</b><span>Premium to collect</span></div></div>
+  </div>
+
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search name, policy no., mobile, PAN, company" aria-label="Search policies">
+    <select id="fType" aria-label="Type"><option value="">All types</option><option>Life</option><option>Bike</option><option>Car</option><option>Health</option></select>
+    <select id="fMode" aria-label="Mode"><option value="">All modes</option><option>Monthly</option><option>Quarterly</option><option>Half-yearly</option><option>Yearly</option></select>
+    <select id="sort" aria-label="Sort"><option value="expiry">Sort: due date</option><option value="holder">Sort: customer</option><option value="premium">Sort: premium</option><option value="sumAssured">Sort: sum assured</option></select>
+  </div>
+
+  <div class="grid">
+    <div class="card" id="policies">
+      <h2>Your policies
+        <div class="tabs" id="tabs">
+          <button data-f="all" class="on">All</button><button data-f="active">Active</button><button data-f="upcoming">Due soon</button><button data-f="expired">Overdue</button>
+        </div>
+      </h2>
+      <div id="list"></div>
+    </div>
+    <div class="card">
+      <h2>Upcoming renewals</h2>
+      <div id="renewals"></div>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <form class="sheet" id="form" novalidate>
+    <h2 id="mTitle">Add policy</h2>
+    <div class="g" id="fields"></div>
+    <div class="err" id="formErr"></div>
+    <div class="row"><button type="button" class="btn ghost" id="cancel">Cancel</button><button type="submit" class="btn" id="save">Save policy</button></div>
+  </form>
+</div>
+
+<div class="modal" id="view" role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="sheet" id="viewBody"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ CONFIG ============ */
+const CONFIG = {
+  DEMO: false,                       // false = data lives on your server, tied to the logged-in account (works on every device)
+  api: '/api/policies',              // GET list, POST create, PUT /:id update, DELETE /:id
+  logoutUrl: '/api/logout',
+  loginPage: 'index.html',
+  renewalWindowDays: 30,
+  syncEverySeconds: 30,              // re-fetch so another device's changes show up
+};
+/* ================================ */
+
+const $ = id => document.getElementById(id);
+const ICONS = { Bike:'fa-motorcycle', Car:'fa-car', Health:'fa-heart-pulse', Life:'fa-umbrella' };
+const MODES = ['Monthly','Quarterly','Half-yearly','Yearly'];
+/* [key, label, kind, group] kind: text | date | number | sel-type | sel-mode */
+const F = [
+  ['type','Insurance type','sel-type','Policy'],['insurer','Insurance company','text','Policy'],['number','Policy number','text','Policy'],['plan','Plan / Term / PPT','text','Policy'],
+  ['mode','Premium mode','sel-mode','Policy'],['start','Start date (DOC)','date','Policy'],['agency','Under agency','text','Policy'],
+  ['expiry','Next due / expiry date','date','Premium'],['premium','Premium (₹)','number','Premium'],['lateFee','Late fee (₹)','number','Premium'],['lastPremium','Date of last premium','date','Premium'],
+  ['sumAssured','Sum assured (₹)','number','Benefits'],['sb','SB amount, yearly (₹)','number','Benefits'],['maturityDate','Maturity date','date','Benefits'],['maturityAmt','Maturity amount (₹)','number','Benefits'],
+  ['holder','Customer name','text','Customer'],['mobile','Mobile number','text','Customer'],['dob','Date of birth','date','Customer'],['pan','PAN','text','Customer'],['aadhaar','Aadhaar (last 4 digits)','text','Customer'],
+  ['nomName','Nominee name','text','Nominee'],['nomRel','Nominee relation','text','Nominee'],['nomAge','Nominee age','number','Nominee'],
+];
+const REQUIRED = ['type','insurer','number','start','expiry'];
+
+const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const daysTo = iso => Math.round((new Date(iso + 'T00:00:00') - today()) / 864e5);
+const status = p => { const d = daysTo(p.expiry); return d < 0 ? 'expired' : d <= CONFIG.renewalWindowDays ? 'upcoming' : 'active'; };
+const fmt = iso => iso ? new Date(String(iso).slice(0,10) + 'T00:00:00').toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : '-';
+const inr = n => (n === '' || n == null) ? '-' : '₹' + Number(n).toLocaleString('en-IN');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const offset = n => { const d = today(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+const day = v => v ? String(v).slice(0, 10) : '';
+
+/* ---------- data layer ---------- */
+const store = {
+  async list() {
+    if (CONFIG.DEMO) {
+      let d = JSON.parse(localStorage.getItem('insurly_demo') || 'null');
+      if (!d) {
+        d = [{ _id:'1', type:'Bike', insurer:'ICICI Lombard', number:'BK-20481', start:offset(-340), expiry:offset(25), premium:1800, holder:'Demo Customer', mobile:'9000000001', mode:'Yearly' }];
+        localStorage.setItem('insurly_demo', JSON.stringify(d));
+      }
+      return d;
+    }
+    return call('GET', CONFIG.api);
+  },
+  async save(p) {
+    if (CONFIG.DEMO) {
+      const d = await this.list();
+      if (p._id) Object.assign(d.find(x => x._id === p._id), p); else d.push({ ...p, _id: String(Date.now()) });
+      localStorage.setItem('insurly_demo', JSON.stringify(d)); return;
+    }
+    return p._id ? call('PUT', `${CONFIG.api}/${p._id}`, p) : call('POST', CONFIG.api, p);
+  },
+  async remove(id) {
+    if (CONFIG.DEMO) { localStorage.setItem('insurly_demo', JSON.stringify((await this.list()).filter(x => x._id !== id))); return; }
+    return call('DELETE', `${CONFIG.api}/${id}`);
+  },
+};
+async function call(method, url, body) {
+  const r = await fetch(url, {
+    method, credentials: 'include',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (localStorage.getItem('accessToken') || '') },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  if (r.status === 401) { location.href = CONFIG.loginPage; return; }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Request failed.');
+  return d;
+}
+
+/* ---------- render ---------- */
+let policies = [], filter = 'all';
+const label = { active:'Active', upcoming:'Due soon', expired:'Overdue' };
+
+function visible() {
+  const q = $('q').value.trim().toLowerCase(), t = $('fType').value, m = $('fMode').value, so = $('sort').value;
+  return policies.filter(p => (filter === 'all' || status(p) === filter) && (!t || p.type === t) && (!m || p.mode === m) &&
+    (!q || [p.holder,p.number,p.mobile,p.pan,p.insurer,p.plan,p.type].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => so === 'expiry' ? day(a.expiry).localeCompare(day(b.expiry)) : so === 'holder' ? (a.holder||'').localeCompare(b.holder||'') : Number(b[so]||0) - Number(a[so]||0));
+}
+
+function render() {
+  const st = policies.map(status), due = policies.filter(p => status(p) !== 'active');
+  $('sTotal').textContent = policies.length;
+  $('sActive').textContent = st.filter(s => s !== 'expired').length;
+  $('sUp').textContent = st.filter(s => s === 'upcoming').length;
+  $('sExp').textContent = st.filter(s => s === 'expired').length;
+  $('sCollect').textContent = inr(due.reduce((a, p) => a + Number(p.premium||0) + Number(p.lateFee||0), 0));
+
+  const shown = visible();
+  $('list').innerHTML = shown.length ? shown.map(p => {
+    const s = status(p), d = daysTo(p.expiry);
+    const when = d < 0 ? `Overdue by ${-d} day${-d === 1 ? '' : 's'}` : d === 0 ? 'Due today' : `Due ${fmt(p.expiry)} (${d} day${d === 1 ? '' : 's'} left)`;
+    return `<div class="pol"><div class="ic"><i class="fa-solid ${ICONS[p.type] || 'fa-file'}"></i></div>
+      <div class="info" data-view="${esc(p._id)}" tabindex="0"><b>${esc(p.holder || p.type + ' Insurance')}</b><small>${esc(p.type)} · ${esc(p.insurer)} · ${esc(p.number)}<br>${when}${p.premium ? ' · ' + inr(p.premium) : ''}</small></div>
+      <span class="badge ${s}">${label[s]}</span>
+      <div class="acts"><button title="Edit" aria-label="Edit policy" data-edit="${esc(p._id)}"><i class="fa-solid fa-pen"></i></button>
+      <button class="del" title="Delete" aria-label="Delete policy" data-del="${esc(p._id)}"><i class="fa-solid fa-trash"></i></button></div></div>`;
+  }).join('') : `<div class="empty">${policies.length ? 'No policy matches. Clear the search or filters.' : 'No policies yet. Add your first one to start tracking renewals.'}</div>`;
+
+  const ren = due.sort((a, b) => day(a.expiry).localeCompare(day(b.expiry)));
+  $('renewals').innerHTML = ren.length ? ren.map(p => {
+    const d = daysTo(p.expiry), x = d < 0;
+    return `<div class="ren ${x ? 'exp' : ''}"><div class="d">${Math.abs(d)}<small>${x ? 'days late' : d === 1 ? 'day' : 'days'}</small></div>
+      <div><b>${esc(p.holder || p.type + ' Insurance')}</b><br><small style="color:var(--muted)">${x ? 'Was due' : 'Due'} ${fmt(p.expiry)}</small></div></div>`;
+  }).join('') : `<div class="empty">Nothing due in the next ${CONFIG.renewalWindowDays} days.</div>`;
+}
+
+async function load(quiet) {
+  try { policies = (await store.list()) || []; } catch (e) { if (!quiet) toast(e.message); }
+  render();
+}
+
+/* ---------- form ---------- */
+function buildForm() {
+  let g = '', h = '';
+  F.forEach(([k, l, kind, grp]) => {
+    if (grp !== g) { g = grp; h += `<div class="gh">${grp}</div>`; }
+    const req = REQUIRED.includes(k) ? ' *' : '';
+    let inp;
+    if (kind === 'sel-type') inp = `<select id="f_${k}">${Object.keys(ICONS).map(o => `<option>${o}</option>`).join('')}</select>`;
+    else if (kind === 'sel-mode') inp = `<select id="f_${k}">${MODES.map(o => `<option>${o}</option>`).join('')}</select>`;
+    else inp = `<input id="f_${k}" type="${kind === 'number' ? 'number' : kind === 'date' ? 'date' : 'text'}"${k === 'aadhaar' ? ' maxlength="4" inputmode="numeric"' : ''}${kind === 'number' ? ' min="0"' : ''}>`;
+    h += `<div><label for="f_${k}">${l}${req}</label>${inp}</div>`;
+  });
+  $('fields').innerHTML = h;
+}
+
+let editing = null;
+function openModal(p) {
+  editing = p || null; $('mTitle').textContent = p ? 'Edit policy' : 'Add policy'; $('formErr').textContent = '';
+  F.forEach(([k, , kind]) => {
+    const v = p ? p[k] : (k === 'start' ? offset(0) : k === 'type' ? 'Life' : k === 'mode' ? 'Monthly' : '');
+    $('f_' + k).value = kind === 'date' ? day(v) : (v ?? '');
+  });
+  $('modal').classList.add('open'); $('f_insurer').focus();
+}
+const closeAll = () => { $('modal').classList.remove('open'); $('view').classList.remove('open'); };
+
+function openView(p) {
+  const wa = encodeURIComponent(`Namaste ${p.holder || ''}, your premium of Rs. ${p.premium || ''} for policy ${p.number} is due on ${fmt(p.expiry)}. Please pay on time to keep your policy active.`);
+  let g = '', h = '';
+  F.forEach(([k, l, kind, grp]) => {
+    if (grp !== g) { if (g) h += '</dl>'; g = grp; h += `<div class="gh">${grp}</div><dl>`; }
+    let v = p[k];
+    v = kind === 'number' ? (k === 'nomAge' ? (v ?? '-') : inr(v)) : kind === 'date' ? fmt(v) : k === 'aadhaar' ? (v ? 'XXXX XXXX ' + esc(v) : '-') : (v ? esc(v) : '-');
+    h += `<dt>${l}</dt><dd>${v}</dd>`;
+  });
+  h += '</dl>';
+  $('viewBody').innerHTML = `<h2>${esc(p.holder || p.type + ' Insurance')} <span class="badge ${status(p)}">${label[status(p)]}</span></h2><p class="sub">${esc(p.type)} · ${esc(p.insurer)} · ${esc(p.number)}</p>${h}
+    <div class="row">${p.mobile ? `<a class="btn sm ghost" href="tel:${esc(p.mobile)}"><i class="fa-solid fa-phone"></i>Call</a><a class="btn sm ghost" href="https://wa.me/91${esc(p.mobile)}?text=${wa}" target="_blank" rel="noopener">WhatsApp reminder</a>` : ''}
+    <button class="btn sm ghost" data-edit="${esc(p._id)}" type="button">Edit</button><button class="btn sm" data-close="1" type="button">Close</button></div>`;
+  $('view').classList.add('open');
+}
+
+$('addBtn').onclick = () => openModal();
+$('cancel').onclick = closeAll;
+['modal','view'].forEach(id => $(id).addEventListener('click', e => {
+  if (e.target === $(id) || e.target.dataset.close) closeAll();
+  const ed = e.target.closest('[data-edit]'); if (ed && id === 'view') { closeAll(); openModal(policies.find(p => p._id === ed.dataset.edit)); }
+}));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const p = {};
+  F.forEach(([k, , kind]) => { const v = $('f_' + k).value.trim(); p[k] = kind === 'number' ? (v === '' ? null : Number(v)) : v; });
+  const miss = REQUIRED.filter(k => !p[k]);
+  if (miss.length) return $('formErr').textContent = 'Fill in the required fields marked with *.';
+  if (p.expiry <= p.start) return $('formErr').textContent = 'The due or expiry date must be after the start date.';
+  if (p.mobile && !/^\d{10}$/.test(p.mobile)) return $('formErr').textContent = 'Mobile number must be 10 digits.';
+  if (p.pan && !/^[A-Za-z]{5}\d{4}[A-Za-z]$/.test(p.pan)) return $('formErr').textContent = 'PAN format looks wrong (example ABCDE1234F).';
+  if (p.aadhaar && !/^\d{4}$/.test(p.aadhaar)) return $('formErr').textContent = 'Enter only the last 4 digits of Aadhaar.';
+  p.pan = (p.pan || '').toUpperCase();
+  if (editing) p._id = editing._id;
+  $('save').disabled = true;
+  try { await store.save(p); closeAll(); toast(editing ? 'Policy updated' : 'Policy added'); await load(); }
+  catch (err) { $('formErr').textContent = err.message; }
+  $('save').disabled = false;
+});
+
+$('list').addEventListener('click', async e => {
+  const ed = e.target.closest('[data-edit]'), dl = e.target.closest('[data-del]'), vw = e.target.closest('[data-view]');
+  if (ed) openModal(policies.find(p => p._id === ed.dataset.edit));
+  else if (dl && confirm('Delete this policy? This cannot be undone.')) {
+    try { await store.remove(dl.dataset.del); toast('Policy deleted'); await load(); } catch (err) { toast(err.message); }
+  } else if (vw) openView(policies.find(p => p._id === vw.dataset.view));
+});
+$('list').addEventListener('keydown', e => { const vw = e.target.closest('[data-view]'); if (e.key === 'Enter' && vw) openView(policies.find(p => p._id === vw.dataset.view)); });
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f; [...$('tabs').children].forEach(x => x.classList.toggle('on', x === b)); render();
+});
+['q','fType','fMode','sort'].forEach(id => $(id).addEventListener('input', render));
+
+$('logout').onclick = async () => {
+  try { if (!CONFIG.DEMO) await fetch(CONFIG.logoutUrl, { method: 'POST', credentials: 'include' }); } catch {}
+  localStorage.removeItem('accessToken'); location.href = CONFIG.loginPage;
+};
+
+let tt; function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 2200); }
+
+/* ---------- cross-device sync ---------- */
+const idle = () => !$('modal').classList.contains('open') && !$('view').classList.contains('open');
+setInterval(() => { if (!CONFIG.DEMO && !document.hidden && idle()) load(true); }, CONFIG.syncEverySeconds * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !CONFIG.DEMO && idle()) load(true); });
+
+$('uname').textContent = localStorage.getItem('username') || 'there';
+buildForm();
+load();
+</script>
+</body>
+</html>
